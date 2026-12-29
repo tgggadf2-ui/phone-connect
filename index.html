@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Phone Connect</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">▣</span> Phone Connect</a>
+      <span class="secure"><span class="dot"></span> Conexão autorizada</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">COMPARTILHAMENTO DE TELA</div>
+      <h1>Veja a tela de outro celular,<br><span>em tempo real.</span></h1>
+      <p>Conecte dispositivos mesmo em redes diferentes. A transmissão só começa quando o celular que compartilha autoriza.</p>
+    </section>
+
+    <section class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="shareTab" type="button">Compartilhar minha tela</button>
+        <button class="tab" id="watchTab" type="button">Assistir a uma tela</button>
+      </div>
+
+      <div id="sharePane" class="pane">
+        <div class="step-icon">↗</div>
+        <h2>Compartilhe este celular</h2>
+        <p>Gere um código e envie-o para a pessoa que vai assistir.</p>
+        <button id="createBtn" class="primary" type="button">Criar código de conexão</button>
+        <div id="shareCodeWrap" class="code-wrap hidden">
+          <span class="muted small">SEU CÓDIGO DE CONEXÃO</span>
+          <div id="shareCode" class="code">------</div>
+          <p class="muted small">No outro dispositivo, escolha “Assistir a uma tela” e digite este código.</p>
+          <button id="startShareBtn" class="primary" type="button">Iniciar compartilhamento de tela</button>
+        </div>
+      </div>
+
+      <div id="watchPane" class="pane hidden">
+        <div class="step-icon">⌕</div>
+        <h2>Conecte-se a uma tela</h2>
+        <p>Digite o código fornecido pelo celular que vai compartilhar.</p>
+        <label for="roomCode">Código de 6 dígitos</label>
+        <input id="roomCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Ex.: 482193">
+        <button id="joinBtn" class="primary" type="button">Conectar e assistir</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite">Pronto para conectar.</div>
+    </section>
+
+    <section id="viewerSection" class="viewer hidden">
+      <div class="viewer-head"><div><span class="live-dot"></span><strong>Transmissão ao vivo</strong></div><button id="fullscreenBtn" class="ghost" type="button">Tela cheia</button></div>
+      <video id="remoteVideo" autoplay playsinline></video>
+      <div id="videoPlaceholder" class="placeholder">Aguardando a tela compartilhada…</div>
+      <button id="disconnectBtn" class="danger" type="button">Desconectar</button>
+    </section>
+
+    <section class="notice">
+      <strong>Privacidade em primeiro lugar</strong>
+      <p>O site não acessa a tela escondido. O sistema operacional mostra uma confirmação de compartilhamento, e a pessoa pode parar a transmissão a qualquer momento.</p>
+    </section>
+    <footer>Phone Connect · Protótipo de compartilhamento consentido</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
